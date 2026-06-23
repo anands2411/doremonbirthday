@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Doremon 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            background-attachment: fixed;
+            color: #4A4A4A;
+            text-align: center;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #bg-hearts-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; display: none; overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute; bottom: -10%; font-size: 22px; color: #FF4B8B;
+            animation: floatUp linear forwards; opacity: 0.5;
+            will-change: transform, opacity;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        #fireworks-canvas, #confetti-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 999; display: none;
+            will-change: transform;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px 15px; border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); 
+            max-width: 650px; width: 92%;
+            border: 2px solid rgba(255, 105, 180, 0.4); margin: 30px auto 80px auto;
+            box-sizing: border-box;
+            transform: translateZ(0);
+        }
+
+        h1, h2 { font-family: 'Comic Neue', cursive; color: #D81B60; text-shadow: 1px 1px 2px rgba(0,0,0,0.03); }
+        h1 { font-size: 2.4em; margin-bottom: 10px; animation: glow 2s ease-in-out infinite alternate; }
+        h2 { font-size: 2em; margin-bottom: 15px; }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 4px rgba(216, 27, 96, 0.1); }
+            to { text-shadow: 0 0 12px rgba(216, 27, 96, 0.4); }
+        }
+
+        #locked-screen, #timer-screen, #surprise-btn-screen {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 75vh; animation: fadeIn 0.8s ease-in;
+        }
+        
+        .lock-icon { font-size: 5.5em; animation: floatIcon 3s ease-in-out infinite; cursor: pointer; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.08)); will-change: transform; }
+        @keyframes floatIcon { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-12px) scale(1.03); } }
+
+        #password-container { margin-top: 15px; width: 100%; }
+        #secret-password {
+            padding: 14px; font-size: 1.1em; border-radius: 25px;
+            border: 2px solid #FF8DA1; width: 85%; max-width: 280px;
+            text-align: center; font-family: 'Poppins', sans-serif;
+            outline: none; transition: 0.3s; background: white; box-sizing: border-box;
+        }
+        #secret-password:focus { border-color: #D81B60; box-shadow: 0 0 8px rgba(216, 27, 96, 0.15); }
+
+        .action-btn, .surprise-btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); color: white; border: none; padding: 14px 30px;
+            font-size: 1.2em; border-radius: 35px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: bold;
+            box-shadow: 0 6px 12px rgba(255, 117, 140, 0.25); transition: 0.3s; position: relative; margin-top: 12px;
+            -webkit-user-select: none; user-select: none; will-change: transform;
+        }
+        .action-btn:hover, .surprise-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(255, 117, 140, 0.4); }
+        .surprise-btn { animation: pulseBtn 1.5s infinite; font-family: 'Comic Neue', cursive; font-size: 1.6em; padding: 18px 45px; }
+        @keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+        .next-step-btn { margin-top: 35px; margin-bottom: 15px; padding: 14px 25px; width: 92%; max-width: 320px; font-size: 1.15em; }
+        .delayed-btn { opacity: 0; animation: fadeInBtn 0.6s ease forwards; }
+        @keyframes fadeInBtn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #countdown { display: flex; justify-content: center; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+        .time-box { background: linear-gradient(135deg, #ff758c, #ff7eb3); color: white; padding: 15px; border-radius: 15px; min-width: 65px; box-shadow: 0 4px 10px rgba(255, 117, 140, 0.2); }
+        .time-box span { display: block; font-size: 2.2em; font-weight: bold; }
+        .time-box p { margin: 0; font-size: 0.85em; text-transform: uppercase; font-weight: 600; }
+
+        #main-content { display: none; animation: slideUp 0.8s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hidden-step { display: none; animation: slideUp 0.6s ease-out; padding-top: 25px; margin-top: 20px; border-top: 2px dashed rgba(255, 117, 140, 0.2); }
+
+        #heart-popup-wrapper { position: relative; width: 240px; height: 240px; margin: 50px auto 35px auto; animation: heartbeat 1.2s infinite; }
+        .heart { width: 100%; height: 100%; background: linear-gradient(135deg, #ff758c, #d81b60); transform: rotate(-45deg); border-radius: 25px; position: absolute; top:0; left:0; box-shadow: 0 10px 25px rgba(216, 27, 96, 0.2); }
+        .heart::after, .heart::before { content: ""; width: 100%; height: 100%; background: linear-gradient(135deg, #ff758c, #d81b60); border-radius: 50%; position: absolute; }
+        .heart::before { top: -50%; left: 0; } .heart::after { top: 0; left: 50%; }
+        
+        .heart-text-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 10; padding-bottom: 20px; box-sizing: border-box; }
+        .heart-text-overlay h2 { color: white; font-family: 'Comic Neue', cursive; font-size: 1.8em; line-height: 1.2; text-shadow: 1px 1px 3px rgba(0,0,0,0.15); margin: 0; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+        .reasons-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding: 5px; }
+        
+        .magic-card {
+            position: relative; width: 100%; min-height: 105px; border-radius: 15px; cursor: pointer;
+            opacity: 0; transform: translateY(20px);
+            animation: slideUpSeq 0.5s ease forwards;
+            -webkit-tap-highlight-color: transparent;
+            will-change: transform, opacity;
+        }
+        
+        @keyframes slideUpSeq { to { opacity: 1; transform: translateY(0); } }
+
+        .magic-card-front {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #C2185B, #D81B60);
+            color: white; border-radius: 15px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.4s ease, transform 0.4s ease; z-index: 2;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.2); 
+            will-change: transform, opacity;
+        }
+        
+        .bonus-gradient { background: linear-gradient(135deg, #880E4F, #C2185B); }
+
+        .magic-card-back {
+            background: #FFF0F5; color: #D81B60; padding: 25px 20px; border-radius: 15px;
+            border: 2px dashed #ff758c; font-size: 1.1em; font-weight: 600; line-height: 1.5;
+            min-height: 105px; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+            text-align: center;
+        }
+
+        .magic-card.revealed .magic-card-front {
+            opacity: 0; transform: scale(1.05) translateY(-10px); pointer-events: none;
+        }
+
+        .reason-quote { margin-top: 35px; font-size: 1.5em; color: #D81B60; font-family: 'Dancing Script', cursive; font-weight: bold; padding: 0 5px; line-height: 1.4; }
+
+        .gallery-title { font-size: 2.2em; color: #D81B60; font-family: 'Comic Neue', cursive; margin-bottom: 20px; }
+        .photo-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 10px 0 25px 0; padding: 5px; }
+        .polaroid { background: white; padding: 8px 8px 30px 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); border-radius: 4px; position: relative; border: 1px solid #eee; will-change: transform; }
+        .polaroid:nth-child(odd) { transform: rotate(-2.5deg); } .polaroid:nth-child(even) { transform: rotate(2.5deg); }
+        .photo-img { width: 100%; aspect-ratio: 1; background-color: #f8f8f8; border-radius: 2px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+        .caption { position: absolute; bottom: 6px; left: 0; width: 100%; text-align: center; font-family: 'Dancing Script', cursive; font-size: 1.2em; font-weight: bold; color: #555; }
+
+        #cake-section { padding: 30px 0; background: linear-gradient(to bottom, #FFF0F5, white); border-radius: 15px; border: 1px solid #ffdde1; }
+        .cake-wrapper { position: relative; width: 200px; height: 160px; margin: 35px auto 15px auto; transition: transform 0.8s, opacity 0.8s; will-change: transform, opacity; }
+        .plate { position: absolute; bottom: -10px; left: -10px; width: 220px; height: 35px; background: #e8e8e8; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); z-index: 0; }
+        .cake-base { position: absolute; bottom: 0; left: 10px; width: 180px; height: 70px; background: #ff758c; border-radius: 8px 8px 4px 4px; z-index: 1; }
+        .cake-base-icing { position: absolute; top: 0; left: 0; width: 100%; height: 30px; background: #FFF; border-radius: 8px 8px 15px 15px; }
+        .cake-base-icing::after { content: ''; position: absolute; top: 12px; left: 8px; width: 22px; height: 22px; background: #FFF; border-radius: 50%; box-shadow: 30px 4px 0 #FFF, 65px -4px 0 #FFF, 95px 6px 0 #FFF, 130px 0px 0 #FFF; }
+        .cake-top { position: absolute; bottom: 70px; left: 35px; width: 130px; height: 60px; background: #ff9a9e; border-radius: 8px 8px 0 0; z-index: 2; }
+        .cake-top-icing { position: absolute; top: 0; left: 0; width: 100%; height: 25px; background: #FFF; border-radius: 8px 8px 12px 12px; }
+        .cake-top-icing::after { content: ''; position: absolute; top: 12px; left: 12px; width: 18px; height: 18px; background: #FFF; border-radius: 50%; box-shadow: 25px 4px 0 #FFF, 50px -2px 0 #FFF, 75px 5px 0 #FFF; }
+        .candle { position: absolute; bottom: 130px; left: 92px; width: 16px; height: 40px; background: repeating-linear-gradient(45deg, #fff, #fff 4px, #ff758c 4px, #ff758c 8px); border-radius: 3px; z-index: 3; }
+        .flame { position: absolute; top: -28px; left: 1px; width: 14px; height: 24px; background: #FFA500; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: 0 0 15px #FFA500, 0 0 30px #FF4500; opacity: 0; transition: opacity 0.4s; }
+        .flame.lit { opacity: 1; animation: flicker 0.1s infinite alternate; }
+        @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); } 100% { transform: scale(1.08) rotate(2deg); } }
+
+        .envelope-btn { font-size: 5em; cursor: pointer; animation: floatIcon 2.5s infinite; margin-bottom: 5px; margin-top: 5px; background: none; border: none; transition: 0.3s; will-change: transform; }
+        #actual-note { display: none; margin-top: 15px; }
+        .letter-paper { 
+            background: #FFF; padding: 35px 20px; border-radius: 12px; 
+            border: 2px solid #ff758c; font-family: 'Dancing Script', cursive; font-size: 1.45em; color: #444; 
+            line-height: 1.5; text-align: left; position: relative; 
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #ffdde1 31px, #ffdde1 32px);
+        }
+        .letter-paper::before { content: '💌'; position: absolute; top: -22px; left: calc(50% - 22px); font-size: 35px; background: white; border-radius: 50%; padding: 3px; }
+
+        .grand-finale { display: none; margin-top: 35px; animation: slideUp 0.8s ease-out; }
+        .finale-text { font-family: 'Comic Neue', cursive; color: #D81B60; font-size: 2.4em; font-weight: bold; animation: pulseBtn 2s infinite; margin-bottom: 25px; }
+        
+        .voice-btn { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); color: white; width: 90%; max-width: 320px; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; box-shadow: 0 6px 15px rgba(161, 140, 209, 0.3); }
+        .voice-btn:hover { background: linear-gradient(135deg, #8972be 0%, #e6a7d8 100%); transform: translateY(-2px); }
+        
+        .song-btn { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); margin-top: 15px; box-shadow: 0 6px 15px rgba(255, 117, 140, 0.3); }
+        .song-btn:hover { background: linear-gradient(135deg, #ff5a77 0%, #ff64a1 100%); transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <audio id="celebration-music" src="music.mp3" preload="auto"></audio>
+    <audio id="voice-note" src="voicenote.mp3" preload="auto"></audio>
+    <audio id="finale-song" src="finalesong.mp3" preload="auto"></audio>
+
+    <div id="bg-hearts-container"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        
+        <div id="locked-screen">
+            <div class="lock-icon">🔒💖</div>
+            <h1>Surprise is Locked!</h1>
+            <p style="color: #666; font-size: 1.1em;">Enter the secret word to unlock your magic...</p>
+            <div id="password-container">
+                <input type="tel" id="secret-password" placeholder="Hint: A date that changed everything ❤️" autocomplete="off">
+                <br>
+                <button class="action-btn" onclick="checkPassword()">Unlock 🗝️</button>
+                <p id="error-msg" style="color: #D81B60; font-weight: bold; display: none; margin-top: 12px;">Galat password! Wapas try kar 😜</p>
+            </div>
+        </div>
+
+        <div id="timer-screen" style="display: none;">
+            <div class="lock-icon" onclick="secretSkip()">⏳✨</div>
+            <h1>Password Accepted!</h1>
+            <p style="color: #666; font-size: 1.1em;">Wait for the perfect moment...</p>
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
+            </div>
+        </div>
+
+        <div id="surprise-btn-screen" style="display: none;">
+            <button class="surprise-btn" onclick="startCelebration()">Click here for surprise 🎁</button>
+        </div>
+
+        <div id="main-content">
+            
+            <div id="step-heart">
+                <div id="heart-popup-wrapper">
+                    <div class="heart"></div>
+                    <div class="heart-text-overlay">
+                        <h2>Happy 18th Birthday, <br>Doremon ❤️</h2>
+                    </div>
+                </div>
+                <button class="action-btn next-step-btn delayed-btn" style="animation-delay: 1.5s;" onclick="revealStep('step-photos', this)">Aage dekhein kya hai... ✨</button>
+            </div>
+
+            <div id="step-photos" class="hidden-step">
+                <div class="gallery-title">Some of my favourite photos of you ❤️</div>
+                <div class="photo-gallery">
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo1.jpg');"></div><div class="caption">Little her. 🥹❤️</div></div>
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo2.jpg');"></div><div class="caption">Us. ❤️</div></div>
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo3.jpg');"></div><div class="caption">My favourite. ❤️</div></div>
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo4.jpg');"></div><div class="caption">So beautiful. ✨</div></div>
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo5.jpg');"></div><div class="caption">My happy place. 😊</div></div>
+                    <div class="polaroid"><div class="photo-img" style="background-image: url('photo6.jpg');"></div><div class="caption">A reason to smile. ❤️</div></div>
+                </div>
+                <button class="action-btn next-step-btn delayed-btn" style="animation-delay: 1.5s;" onclick="revealStep('step-reasons', this)">Aapke liye kuch special... 💖</button>
+            </div>
+
+            <div id="step-reasons" class="hidden-step">
+                <h2>18 Reasons Why I Love You 💖</h2>
+                <p style="color: #666; font-style: italic; margin-bottom: 25px; font-size:0.9em;">Tap on the magic cards... ✨</p>
+                
+                <div class="reasons-grid" id="reasons-grid">
+                </div>
+
+                <p class="reason-quote">"Today you turn 18, but no matter how many birthdays come, I'll always be grateful that you are a part of my life. Happy 18th Birthday! ❤️"</p>
+                <button class="action-btn next-step-btn delayed-btn" style="animation-delay: 3.5s;" onclick="revealStep('step-envelope', this)">Mera ek chhota sa khat... 💌</button>
+            </div>
+
+            <div id="step-envelope" class="hidden-step" style="border: none;">
+                <h2>Aapke liye ek paigaam...</h2>
+                <button class="envelope-btn" onclick="openLetter()">💌</button>
+                <p style="color: #666; font-style: italic;">Tap the envelope to open</p>
+                
+                <div id="actual-note">
+                    <div class="letter-paper">
+                        <span id="typed-text"></span><span id="cursor" style="animation: blink 1s infinite;">|</span>
+                    </div>
+                    <button id="finale-btn" class="action-btn next-step-btn" style="display:none;" onclick="revealStep('step-cake', this)">Ab celebration ki baari! 🎂</button>
+                </div>
+            </div>
+
+            <div id="step-cake" class="hidden-step" style="border: none;">
+                <div id="cake-section">
+                    <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.6em; color: #D81B60; text-transform: none; letter-spacing: 1px;">Make a wish, Doremon... ❤️</h2>
+                    
+                    <div class="cake-wrapper" id="birthday-cake">
+                        <div class="plate"></div>
+                        <div class="cake-base"><div class="cake-base-icing"></div></div>
+                        <div class="cake-top"><div class="cake-top-icing"></div></div>
+                        <div class="candle"><div class="flame" id="candle-flame"></div></div>
+                    </div>
+                    <p id="cake-message" style="font-size: 1.4em; color: #D81B60; font-weight: bold; margin-top: 12px;">Aaj sirf tumhari smile matter karti hai. ❤️</p>
+                    <button id="action-button" class="action-btn" onclick="lightCandle()">Light the candle 🕯️</button>
+                </div>
+            </div>
+            
+            <div class="grand-finale" id="finale-msg">
+                <div class="finale-text">Thank you for making my life a little more beautiful every day. ❤️</div>
+                
+                <button class="action-btn voice-btn" onclick="playVoiceNote()">
+                    <span style="font-size: 1.3em;">🎙️</span> Ek aakhiri message...
+                </button>
+                
+                <button id="one-last-thing-btn" class="action-btn next-step-btn delayed-btn" style="animation-delay: 2s; margin-top: 35px;" onclick="showFinalSong()">✨ One last thing...</button>
+
+                <div id="final-song-section" style="display: none; margin-top: 25px; animation: slideUp 0.8s ease-out;">
+                    <p style="font-family: 'Dancing Script', cursive; font-size: 1.6em; color: #D81B60; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); margin-bottom: 15px;">Ek gaana, jo sirf tumhare liye hai... ❤️</p>
+                    <button class="action-btn voice-btn song-btn" onclick="playFinaleSong()">
+                        <span style="font-size: 1.3em;">🎧</span> Song for you 🎶❤️
+                    </button>
+                    <p style="color: #888; font-size: 0.85em; font-style: italic; margin-top: 10px;">(Tap to play/pause)</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PASSWORD UPDATE HOKAR 1103 HO GAYA HAI
+        function checkPassword() {
+            const inputVal = document.getElementById('secret-password').value.trim();
+            if (inputVal === "1103") {
+                document.getElementById("locked-screen").style.display = "none";
+                document.getElementById("timer-screen").style.display = "flex";
+                startTimer();
+            } else {
+                let errorMsg = document.getElementById('error-msg');
+                errorMsg.style.display = "block";
+                setTimeout(() => { errorMsg.style.display = "none"; }, 3000);
+            }
+        }
+        document.getElementById("secret-password").addEventListener("keypress", function(e) { if (e.key === "Enter") checkPassword(); });
+
+        let skipClicks = 0;
+        function secretSkip() {
+            skipClicks++;
+            if (skipClicks === 5) {
+                skipTimer();
+            }
+        }
+
+        function startTimer() {
+            const birthdayDate = new Date(2026, 5, 24, 0, 0, 0).getTime(); 
+            countdownTimerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = birthdayDate - now;
+
+                if (distance > 0) {
+                    document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                    document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                    document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                    document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+                } else {
+                    clearInterval(countdownTimerInterval);
+                    showSurpriseButton();
+                }
+            }, 1000);
+        }
+
+        function skipTimer() {
+            clearInterval(countdownTimerInterval);
+            showSurpriseButton();
+        }
+
+        function showSurpriseButton() {
+            document.getElementById("timer-screen").style.display = "none";
+            document.getElementById("surprise-btn-screen").style.display = "flex";
+        }
+
+        function createBgHearts() {
+            const container = document.getElementById('bg-hearts-container');
+            container.style.display = "block";
+            const heartEmojis = ['💖', '💕', '💗', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 3.5 + 's'; 
+                container.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5500);
+            }, 900);
+        }
+
+        function startCelebration() {
+            document.getElementById("surprise-btn-screen").style.display = "none";
+            document.getElementById("main-content").style.display = "block";
+            createBgHearts(); 
+            startFireworks(); 
+            generateReasons(); 
+        }
+
+        function revealStep(stepId, btnElement) {
+            btnElement.style.display = "none";
+            let nextStep = document.getElementById(stepId);
+            nextStep.style.display = "block";
+            setTimeout(() => {
+                nextStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
+        }
+
+        const reasonsList = [
+            "❤️ Kyunki tum mujhe bina bole bhi samajh jaati ho.",
+            "🌷 Kyunki tumhari wajah se meri zindagi mein khushiyan pehle se zyada aa gayi hain.",
+            "😊 Kyunki tumhari muskurahat dekhkar mera bura se bura din bhi achha ho jaata hai.",
+            "🫂 Kyunki jab mujhe kisi ki zaroorat hoti hai, tum hamesha mere saath hoti ho.",
+            "💖 Kyunki tum mujhe waise accept karti ho jaisa main hoon.",
+            "🌙 Kyunki tumse baat karna mere din ka favourite part hai.",
+            "🥺 Kyunki tumhari aankhon mein aansu dekhkar mujhe bhi takleef hoti hai.",
+            "✨ Kyunki tumhari care mujhe har baar special feel karwati hai.",
+            "💕 Kyunki tumhara 'khana khaya?' poochna bhi mere liye pyaar jaisa lagta hai.",
+            "🙈 Kyunki tumhari nadaniyan aur cute si baatein mujhe hasne par majboor kar deti hain.",
+            "🎶 Kyunki tumhari awaaz sunte hi mujhe sukoon milta hai.",
+            "🤍 Kyunki tum sirf meri girlfriend nahi, meri best friend bhi ho.",
+            "🌹 Kyunki tumhare saath bitaya hua har pal meri favourite memory ban jaata hai.",
+            "🫶 Kyunki tum mujhe har din ek better insaan banne ki wajah deti ho.",
+            "💫 Kyunki tumhare bina sab kuch adhoora sa lagta hai.",
+            "🌸 Kyunki tumhare saath future sochkar mujhe darr nahi, khushi hoti hai.",
+            "💝 Kyunki tum meri life ki sabse khoobsurat surprise ho.",
+            "👑 Kyunki ek waqt tha jab main sirf tumhare baare mein sochta tha, aur aaj ek waqt hai jab main tumhare saath apna poora future dekhna chahta hoon. Maine hamesha tumhari khushi maangi thi, aur aaj meri sabse badi khushi tum ho. Agar mujhe hazaar baar kisi ko chunne ka mauka mile, toh main har baar tumhe hi chununga. Forever and Always. ❤️🌙✨"
+        ];
+
+        function generateReasons() {
+            const grid = document.getElementById("reasons-grid");
+            let compiledHtml = ""; 
+            reasonsList.forEach((reason, index) => {
+                const isBonus = index === 17;
+                const delay = index * 0.12; 
+                compiledHtml += `
+                    <div class="magic-card" style="animation-delay: ${delay}s;" onclick="revealMagicCard(this)">
+                        <div class="magic-card-back">
+                            ${reason}
+                        </div>
+                        <div class="magic-card-front ${isBonus ? 'bonus-gradient' : ''}">
+                            <div style="font-size: 2.2em; margin-bottom: 5px;">${isBonus ? '✨' : '💌'}</div>
+                            <div style="font-family: 'Comic Neue', cursive; font-size: 1.3em; font-weight: bold; letter-spacing: 1px;">
+                                ${isBonus ? 'Reason #18' : 'Reason #' + (index + 1)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = compiledHtml;
+        }
+
+        function revealMagicCard(card) {
+            if (card.classList.contains('revealed')) return;
+            card.classList.add('revealed');
+
+            const emojis = ['💖', '✨', '💕', '💗'];
+            for (let i = 0; i < 6; i++) {
+                let h = document.createElement('div');
+                h.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                h.style.position = 'absolute';
+                h.style.left = (Math.random() * 60 + 20) + '%';
+                h.style.top = '40%';
+                h.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                h.style.pointerEvents = 'none';
+                h.style.zIndex = 5;
+                h.style.transition = 'all 0.8s ease-out';
+                h.style.transform = `translate(0px, 0px) scale(0.5)`;
+                h.style.opacity = '1';
+                
+                card.appendChild(h);
+
+                let xMove = (Math.random() - 0.5) * 80;
+                let yMove = -(Math.random() * 60 + 40);
+
+                setTimeout(() => {
+                    h.style.transform = `translate(${xMove}px, ${yMove}px) scale(1.5)`;
+                    h.style.opacity = '0';
+                }, 10);
+
+                setTimeout(() => { h.remove(); }, 800);
+            }
+        }
+
+        const letterString = "Happy 18th Birthday Meri Jaan ❤️\n\nAaj tumhari life ka bahut special din hai, aur mujhe lagta hai ki main kitna lucky hoon ki aaj main tumhare saath hoon.\n\nSach kahun, tum meri life ka woh hissa ho jo aane ke baad sab kuch thoda behtar kar gaya. Pehle bhi tum mere liye bahut special thi, lekin jab se tum meri zindagi mein aayi ho, mujhe samajh aaya ki kisi ka saath insaan ko kitna badal sakta hai.\n\nTum sirf meri girlfriend nahi ho. Tum meri khushi ho, meri sukoon ho, meri aadat ho. Tumhara care karna, mujhe samajhna, meri baatein bina bole samajh jana, mera gussa sehna aur phir bhi mere saath rehna... ye sab cheezein mujhe har din tumse aur zyada pyaar karne par majboor karti hain.\n\nJab bhi tum udaas hoti ho ya tumhari aankhon mein aansu aate hain, mujhe lagta hai jaise meri khushi bhi kahin kho gayi ho. Aur jab tum hasti ho na, tumhari muskurahat dekh kar meri saari tension aur udaasi khud hi door ho jaati hai.\n\nTumhare saath mujhe bahut saari memories banani hain. Bahut saari jagah ghoomni hain. Bahut saare birthdays celebrate karne hain. Main bas itna chahta hoon ki tum hamesha khush raho, aur har mushkil mein main tumhare saath khada rahun.\n\nMere liye tum bahut important ho. Shayad itna ki main kabhi poori tarah shabdon mein bata bhi nahi paunga. Tumhare bina ek din bhi adhoora lagta hai. Tum meri life ka sabse khoobsurat hissa ho, aur tumhare saath bitaya hua har pal meri favourite memory ban jaata hai.\n\nThank you meri life mein aane ke liye, mujhe samajhne get liye, mujhe itna pyaar dene ke liye. Tumne meri zindagi ko pehle se zyada khush aur khoobsurat bana diya hai.\n\nHappy 18th Birthday Baby ❤️\n\nI Love You. Aaj, kal, aur har us din tak jab tak meri saanse chalti rahengi. 🌙✨";
+        let typingIndex = 0;
+
+        function openLetter() {
+            document.querySelector('.envelope-btn').style.display = "none"; 
+            document.querySelector('#step-envelope h2').style.display = "none";
+            document.querySelector('#step-envelope p').style.display = "none";
+            document.getElementById('actual-note').style.display = "block"; 
+            
+            setTimeout(() => {
+                document.getElementById('actual-note').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(typeWriter, 400); 
+            }, 50);
+        }
+
+        function typeWriter() {
+            if (typingIndex < letterString.length) {
+                let char = letterString.charAt(typingIndex);
+                document.getElementById("typed-text").innerHTML += (char === '\n') ? "<br>" : char;
+                typingIndex++;
+                setTimeout(typeWriter, Math.random() * 30 + 15);
+            } else {
+                document.getElementById('cursor').style.display = "none";
+                document.getElementById('finale-btn').style.display = "block";
+                setTimeout(() => { document.getElementById('finale-btn').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
+            }
+        }
+        document.head.insertAdjacentHTML("beforeend", `<style>@keyframes blink { 50% { opacity: 0; } }</style>`);
+
+        function lightCandle() {
+            document.getElementById("candle-flame").classList.add("lit"); 
+            document.getElementById("cake-message").innerHTML = "Make a beautiful wish... 🌠";
+            
+            let music = document.getElementById("celebration-music");
+            music.play().catch(e => console.log("Music play blocked"));
+
+            let btn = document.getElementById("action-button");
+            btn.innerHTML = "Blow the candle 💨";
+            btn.onclick = blowCandle; 
+        }
+
+        function blowCandle() {
+            document.getElementById("candle-flame").classList.remove("lit"); 
+            document.getElementById("cake-message").innerHTML = "Yay! Happy 18th Birthday! 🎉";
+            
+            let btn = document.getElementById("action-button");
+            btn.innerHTML = "Cut Cake 🔪🍰";
+            btn.onclick = cutCake; 
+        }
+
+        function cutCake() {
+            let cake = document.getElementById("birthday-cake");
+            cake.style.transform = "scale(0.5) translateY(60px)";
+            cake.style.opacity = "0";
+            
+            startConfetti(); 
+            
+            setTimeout(() => {
+                document.getElementById("step-cake").style.display = "none"; 
+                finalSurprise();
+            }, 900);
+        }
+
+        function finalSurprise() {
+            document.getElementById('finale-msg').style.display = "block";
+            startFireworks();
+            setInterval(startFireworks, 2600); 
+            setTimeout(() => { document.getElementById('finale-msg').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+        }
+
+        function playVoiceNote() {
+            let voice = document.getElementById("voice-note");
+            let song = document.getElementById("finale-song");
+            let bgMusic = document.getElementById("celebration-music");
+            
+            if (voice.paused) {
+                let isReady = confirm("Earphones laga liye? 🎧\n\nYeh message sirf tumhare kano ke liye hai! 💖\n\n(OK dabao agar pehan liye hain, Cancel dabao agar wait karna hai)");
+                
+                if (isReady) {
+                    bgMusic.pause();
+                    song.pause();
+                    voice.play().catch(e => console.log("Voice note error"));
+                }
+            } else {
+                voice.pause();
+            }
+        }
+
+        function showFinalSong() {
+            document.getElementById('one-last-thing-btn').style.display = 'none';
+            document.getElementById('final-song-section').style.display = 'block';
+            setTimeout(() => { 
+                document.getElementById('final-song-section').scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+            }, 100);
+        }
+
+        function playFinaleSong() {
+            let song = document.getElementById("finale-song");
+            let voice = document.getElementById("voice-note");
+            let bgMusic = document.getElementById("celebration-music");
+            
+            if (song.paused) {
+                let isReady = confirm("Earphones on hain na? 🎧\n\nYeh special gaana sirf tumhare liye! ✨\n\n(OK dabao agar play karna hai)");
+                
+                if (isReady) {
+                    bgMusic.pause();
+                    voice.pause();
+                    song.play().catch(e => console.log("Song error"));
+                }
+            } else {
+                song.pause();
+            }
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            canvas.style.display = "block";
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            let particles = [];
+            const colors = ['#FF1493', '#FF69B4', '#FFA500', '#00FFFF', '#FFFFFF'];
+
+            function createFirework(x, y) {
+                for (let i = 0; i < 25; i++) { 
+                    particles.push({
+                        x: x, y: y, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10,
+                        color: colors[Math.floor(Math.random() * colors.length)], size: Math.random() * 3 + 1.5, life: 1
+                    });
+                }
+            }
+
+            function animateFireworks() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.04;
+                }
+                particles = particles.filter(p => p.life > 0);
+                if (particles.length > 0) { requestAnimationFrame(animateFireworks); }
+                else { canvas.style.display = "none"; }
+            }
+
+            createFirework(canvas.width * 0.3, canvas.height * 0.4);
+            setTimeout(() => createFirework(canvas.width * 0.7, canvas.height * 0.3), 250);
+            animateFireworks();
+        }
+
+        function startConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.style.display = "block";
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth; canvas.height = canvas.height;
+            let confetti = [];
+            const colors = ['#D81B60', '#FFD700', '#00FFFF', '#32CD32'];
+
+            for (let i = 0; i < 45; i++) { 
+                confetti.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 8 + 4, h: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: Math.random() * 2.5 + 1.5, vx: Math.random() * 1.5 - 0.75,
+                    rot: Math.random() * 360, rotSpeed: Math.random() * 6 - 3
+                });
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < confetti.length; i++) {
+                    let c = confetti[i];
+                    ctx.save();
+                    ctx.translate(c.x + c.w/2, c.y + c.h/2);
+                    ctx.rotate(c.rot * Math.PI / 180);
+                    ctx.fillStyle = c.color; ctx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
+                    ctx.restore();
+                    c.y += c.vy; c.x += c.vx; c.rot += c.rotSpeed;
+                }
+                confetti = confetti.filter(c => c.y < canvas.height + 15);
+                if (confetti.length > 0) { requestAnimationFrame(animateConfetti); }
+                else { canvas.style.display = "none"; }
+            }
+            animateConfetti();
+        }
+    </script>
+</body>
+</html>
